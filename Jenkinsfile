@@ -18,6 +18,7 @@ pipeline {
 		WORKSPACE_PATH = "/opt/nomad/alloc/${NOMAD_ALLOC_ID}/${NOMAD_TASK_NAME}${WORKSPACE}"
 		DESCRIPTION = "A ready-to-use MediaGoblin container built according to the recommended installation guidelines."
 	}
+	triggers { cron('H 3 * * 1') }
 	stages {
 		stage('Prepare') {
 			when { expression { params.PREPARE } }
